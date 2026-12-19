@@ -1,0 +1,44 @@
+﻿name: TopoQuilt checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - run: node tools/render.cjs examples/copper-fold.topoquilt.json copper.svg
+      - name: Test the packed copy without network dependencies
+        run: |
+          npm pack --offline --ignore-scripts
+          mkdir -p "$RUNNER_TEMP/check"
+          tar -xzf topoquilt-*.tgz -C "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check/package"
+          npm test
+
+  offline-studio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save --ignore-scripts --no-package-lock playwright-core@1.66.1
+      - run: npm run portable
+      - name: Exercise the single-file studio in offline Chrome
+        run: |
+          export BROWSER_EXE="$(command -v google-chrome)"
+          export STUDIO_PATH="$PWD/dist/topoquilt.html"
+          npm run test:browser
+          node tools/render.cjs .qa/browser/ember-isles.topoquilt.json replay.svg
+          cmp .qa/browser/ember-isles.svg replay.svg

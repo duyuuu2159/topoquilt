@@ -1,0 +1,24 @@
+{
+  "name": "topoquilt",
+  "version": "1.0.0",
+  "description": "An offline contour poster studio for rectangular height grids",
+  "license": "MIT",
+  "main": "src/grid.js",
+  "files": [
+    "index.html",
+    "src/",
+    "examples/",
+    "tools/",
+    "tests/",
+    "docs/",
+    "README.zh-CN.md"
+  ],
+  "scripts": {
+    "test": "node --test --test-reporter=tap",
+    "test:browser": "node tests/browser.cjs",
+    "portable": "node tools/inline.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

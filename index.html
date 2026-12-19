@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>TopoQuilt — Contour poster studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 27L16 4l15 23Z' fill='%23006d58'/%3E%3Cpath d='M8 16L16 4l8 12-8 2Z' fill='%23e57940'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/studio.css">
+</head>
+<body>
+  <svg id="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 10h11a5 5 0 0 1 0 10H9M9 5l-5 5 5 5"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 10H9a5 5 0 0 0 0 10h6m0-15 5 5-5 5"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 19V6q0-2 2-2h5l2.5 3H19a2 2 0 0 1 2 2v2M3 19l3-8h16l-3 8z"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l5 5v11q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM8 3v6h7V3m-8 18v-8h10v8"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M2 12h5m10 0h5M12 2v5m0 10v5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+  </svg>
+
+  <header>
+    <h1><svg aria-hidden="true" viewBox="0 0 44 35" width="42" height="34">
+      <path fill="#e6793e" d="M11.5 16.7 19.9 3.1q2.1-3.2 4.2 0l6.4 10.4-10.2-1.7Z"/>
+      <path fill="#299b87" d="m5.6 26.7 5-7.9 9.8-4.8 11.5 2L37 24l-13.3-3.5Z"/>
+      <path fill="#006853" d="m1.4 33 2.1-3.4 20.4-6.8 14.9 4 3.8 6.2Z"/>
+    </svg>TopoQuilt</h1>
+    <div class="history">
+      <button id="undo" data-tip="undo" disabled><svg><use href="#i-undo"/></svg></button>
+      <button id="redo" data-tip="redo" disabled><svg><use href="#i-redo"/></svg></button>
+    </div>
+    <div class="actions">
+      <button id="lang" data-tip="language"><svg><use href="#i-globe"/></svg><span data-t="switchLang"></span></button>
+      <i class="divider"></i>
+      <button id="open" data-tip="openProject"><svg><use href="#i-open"/></svg><span data-t="open"></span></button>
+      <button id="save" data-tip="saveProject"><svg><use href="#i-save"/></svg><span data-t="save"></span></button>
+      <div class="anchor">
+        <button class="primary" id="export" aria-expanded="false" aria-controls="exports">
+          <svg><use href="#i-export"/></svg><span data-t="export"></span><svg class="arrow"><use href="#i-arrow"/></svg>
+        </button>
+        <div class="menu" id="exports" hidden>
+          <button id="export-svg"><b>SVG</b><span data-t="svg"></span></button>
+          <button id="export-png"><b>PNG</b><span id="png-size"></span></button>
+          <button id="export-csv"><b>CSV</b><span data-t="csv"></span></button>
+        </div>
+      </div>
+    </div>
+    <input type="file" id="open-file" accept=".json,application/json" hidden>
+  </header>
+
+  <main>
+    <section class="workspace" data-tip="inspect">
+      <div class="viewport" id="viewport">
+        <div id="paper" tabindex="0" data-tip="inspect">
+          <div id="art"></div>
+          <div id="probe" hidden><i></i></div>
+        </div>
+      </div>
+      <div class="readouts">
+        <div class="position">
+          <svg><use href="#i-target"/></svg>
+          <output id="readout" aria-live="off"></output>
+        </div>
+        <div class="zoom">
+          <button id="minus" data-tip="zoomOut"><svg><use href="#i-minus"/></svg></button>
+          <button id="percent" data-tip="resetZoom">100%</button>
+          <button id="plus" data-tip="zoomIn"><svg><use href="#i-plus"/></svg></button>
+          <i class="divider"></i>
+          <button id="fit" data-tip="fit"><svg><use href="#i-fit"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <aside>
+      <section class="source">
+        <div class="heading">
+          <h2 data-t="terrain"></h2>
+          <button id="import" class="outline"><svg><use href="#i-import"/></svg><span data-t="import"></span></button>
+        </div>
+        <div class="anchor">
+          <button id="source-select" class="source-select" aria-controls="samples" aria-expanded="false">
+            <canvas id="preview" aria-hidden="true" width="132" height="88"></canvas>
+            <span><b id="source-name"></b><small id="source-kind"></small></span>
+            <svg class="arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <div class="menu" id="samples" hidden>
+            <button data-kind="ember"><canvas width="132" height="88"></canvas><b></b></button>
+            <button data-kind="fold"><canvas width="132" height="88"></canvas><b></b></button>
+          </div>
+        </div>
+        <div class="stats"><span id="grid"></span><span id="range"></span></div>
+      </section>
+
+      <section>
+        <h2 data-t="ramp"></h2>
+        <div id="ramps" role="group" data-tip="ramp"></div>
+      </section>
+
+      <section class="contours">
+        <h2 data-t="contours"></h2>
+        <label class="line" for="interval">
+          <span data-t="interval"></span>
+          <span class="interval-box"><input id="interval" inputmode="decimal" maxlength="20" autocomplete="off"><span id="step-unit"></span></span>
+        </label>
+        <input type="range" id="step" min="0" max="100" data-tip="interval">
+        <label class="line"><span data-t="labels"></span><input id="labels" type="checkbox" role="switch"></label>
+        <label class="line"><span data-t="marks"></span><input id="marks" type="checkbox" role="switch"></label>
+        <label class="line"><span data-t="profile"></span><input id="profile" type="checkbox" role="switch"></label>
+      </section>
+
+      <section class="poster">
+        <h2 data-t="poster"></h2>
+        <div class="title-row">
+          <label><span data-t="title"></span><input id="title" maxlength="54" autocomplete="off"></label>
+          <label><span data-t="unit"></span><input id="unit" maxlength="8" autocomplete="off"></label>
+        </div>
+        <label class="line" id="square-label"><span data-t="square"></span><input id="square" type="checkbox" role="switch"></label>
+        <p id="aspect-note"></p>
+        <div id="row-controls">
+          <label for="row" class="line"><span data-t="row"></span><output id="row-number"></output></label>
+          <input type="range" id="row" min="0" step="1">
+          <p data-t="probeHelp"></p>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="csv-dialog" aria-labelledby="dialog-heading">
+    <div class="heading">
+      <h2 id="dialog-heading" data-t="import"></h2>
+      <button id="cancel" data-tip="close"><svg><use href="#i-cross"/></svg></button>
+    </div>
+    <p data-t="format"></p>
+    <button id="browse" class="outline"><svg><use href="#i-open"/></svg><span data-t="browse"></span></button>
+    <input type="file" id="csv-file" accept=".csv,text/csv,text/plain" hidden>
+    <label for="paste" data-t="paste"></label>
+    <textarea id="paste" spellcheck="false" placeholder="0,2,0,1&#10;2,6,2,3&#10;0,2,0,1"></textarea>
+    <p id="csv-error" role="alert"></p>
+    <button class="primary" id="apply-csv" data-t="apply"></button>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>This local studio needs JavaScript. 此离线工具需要启用 JavaScript。</noscript>
+
+  <script src="src/grid.js"></script>
+  <script src="src/contours.js"></script>
+  <script src="src/samples.js"></script>
+  <script src="src/poster.js"></script>
+  <script src="src/studio.js"></script>
+</body>
+</html>
