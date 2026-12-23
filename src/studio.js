@@ -46,7 +46,11 @@
     untitled: ['Untitled', '未命名'], download: ['Download started', '已开始下载']
   };
 
-  const samples = { ember: Samples.example('ember'), fold: Samples.example('fold') };
+  const linkedLocale = new URLSearchParams(location.search).get('lang')?.toLowerCase();
+  const linkedLanguage = ['zh', 'zh-cn', 'zh-hans'].includes(linkedLocale) ? 'zh'
+    : linkedLocale === 'en' ? 'en' : null;
+  const language = linkedLanguage ?? Samples.preferredLanguage(navigator.language);
+  const samples = { ember: Samples.example('ember', language), fold: Samples.example('fold', language) };
   let state = samples.ember;
   let geom, artwork, toastTimer, editKey;
   let cursor = { x: 96, y: 54 }, zoom = 1;

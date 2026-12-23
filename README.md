@@ -6,11 +6,13 @@ Turn a rectangular grid of numbers into an editable contour poster. Click any ri
 
 ![TopoQuilt with the fictional Ember Isles, editable contour layers and elevation profile](docs/studio.png)
 
+**Language links.** Open `topoquilt.html?lang=zh-CN` or append `?lang=en` to the editor URL to choose the initial UI language. Without a recognised value the usual default applies. The language switch stays available.
+
 ## Make a first poster
 
 1. Open [index.html](index.html) in a modern desktop browser, keeping the `src/` folder beside it. Or use the self-contained HTML built below.
 2. Select **Import CSV** and choose [estuary.csv](examples/estuary.csv). Four missing samples form a hole. Toggle **Square grid cells** to remove the default 16:9 stretch.
-3. Try **Lagoon**, set the interval to `2` and pick a profile row on the map. Zoom changes only the view. Switch between English and Chinese in the toolbar.
+3. First visit follows the browser's preferred language. Try **Lagoon**, set the interval to `2` and pick a profile row on the map. Zoom changes only the view; the toolbar can switch between English and Chinese.
 4. **Save** downloads a `.topoquilt.json` file with samples, language and styling. Use **Open project** to resume, or try [Copper Fold](examples/copper-fold.topoquilt.json). Save before reloading: history and zoom are not persisted.
 5. **Export** offers grouped SVG, 2× PNG (2016 × 1478 by default) or the numeric CSV. CSV preserves sampled values and gaps, not the original text formatting or style.
 

@@ -15,6 +15,18 @@ const root = path.resolve(__dirname, '..');
 const example = name => fs.readFileSync(path.join(root, 'examples', name), 'utf8');
 const copper = example('copper-fold.topoquilt.json');
 
+test('first-run language follows the browser locale for both built-in samples', () => {
+  assert.equal(samples.preferredLanguage('zh-CN'), 'zh');
+  assert.equal(samples.preferredLanguage('zh-Hant-TW'), 'zh');
+  assert.equal(samples.preferredLanguage('en-US'), 'en');
+  assert.equal(samples.preferredLanguage(undefined), 'en');
+  const zh = samples.example('ember', samples.preferredLanguage('zh-CN'));
+  const fold = samples.example('fold', samples.preferredLanguage('zh-CN'));
+  assert.equal(zh.lang, 'zh');
+  assert.equal(zh.options.title, '烬火群岛');
+  assert.equal(fold.options.title, '赤铜山脊');
+});
+
 function poster(rows, options = {}, lang = 'en') {
   const g = G.grid(rows);
   return render(G.save({ g, kind: 'csv', lang, options: { ...G.defaults(g), ...options } }));

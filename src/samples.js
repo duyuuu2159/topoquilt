@@ -9,6 +9,10 @@
     fold: { en: 'Copper Fold', zh: '赤铜山脊' }
   };
 
+  function preferredLanguage(browserLanguage) {
+    return /^zh(?:-|$)/i.test(String(browserLanguage || '')) ? 'zh' : 'en';
+  }
+
   // Smooth value noise with an integer lattice hash. No global random state.
   function lattice(x, y, seed) {
     let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(seed, 1597334677);
@@ -63,5 +67,5 @@
       unit: 'm', palette: kind === 'ember' ? 'landfall' : 'mesa' } };
   }
 
-  return { NAMES, example };
+  return { NAMES, example, preferredLanguage };
 });
