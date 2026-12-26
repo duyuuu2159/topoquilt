@@ -1,3 +1,5 @@
+> **维护地址已变更。** [查看新版源码和文档](https://github.com/duyuuu2159/duyu-offline/blob/main/apps/topoquilt/README.zh-CN.md) · 本仓库保留原有版本与提交记录。
+
 ﻿# TopoQuilt · 等高线海报工作室
 
 [English](README.md) · [手机界面](docs/mobile.png) · [MIT 许可](LICENSE)

@@ -1,3 +1,5 @@
+> **Development has moved.** [Open the maintained project](https://github.com/duyuuu2159/duyu-offline/tree/main/apps/topoquilt). This repository preserves the original versions and history.
+
 ﻿# TopoQuilt
 
 [简体中文](README.zh-CN.md) · [Mobile preview](docs/mobile.png) · [MIT](LICENSE)
